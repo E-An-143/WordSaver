@@ -52,17 +52,3 @@ uv run pytest -v
 ~~~
 
 测试覆盖运行样式和锚点守恒、表格与页眉页脚、占位符回滚、换行保留、COM 降级、Word 文件校验、批量导出和缓存清理。
-
-## 文件清单
-
-| 目录 | 文件 |
-| --- | --- |
-| 项目根目录 | `pyproject.toml`、`uv.lock`、`build_portable.ps1`、`README.md`、`.gitignore` |
-| `app/` | `launcher.py`、`main.py` |
-| `app/api/` | `routes.py`、`jobs.py` |
-| `app/adapters/` | `doc_converter.py`、`system_fonts.py` |
-| `app/schemas/` | `models.py` |
-| `app/core/` | `sniffer.py`、`inspector.py`、`oxml_helpers.py`、`guard.py`、`run_rewriter.py`、`settings.py`、`pipeline.py`、`report.py` |
-| `app/core/rules/` | `invisible_chars.py`、`markdown_clean.py`、`punctuation.py`、`spacing.py`、`layout.py` |
-| `app/static/` | `index.html`、`mark.svg`、`icons.svg`、`css/ios-theme.css`、`css/report.css`、`js/app.js` |
-| `tests/` | `conftest.py`、`test_api.py`、`test_doc_converter.py`、`test_guard_rules.py`、`test_invariants.py`、`test_launcher.py`、`test_sniffer.py` |
