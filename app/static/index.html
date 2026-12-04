@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="docxwash-token" content="__DOCXWASH_TOKEN__">
+  <meta name="color-scheme" content="light">
+  <title>Word 格式整理</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/ios-theme.css">
+  <script type="module" src="/static/js/app.js"></script>
+</head>
+<body>
+  <main class="frame">
+    <h1 class="page-title">Word<span class="page-title-label">格式整理</span></h1>
+
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <div id="workspace" class="workspace">
+      <section class="card import-card" aria-labelledby="import-title">
+        <div class="section-head">
+          <div class="section-label">
+            <span class="section-icon blue"><svg aria-hidden="true"><use href="/static/icons.svg#files"></use></svg></span>
+            <h2 id="import-title">导入文档</h2>
+          </div>
+          <span id="file-count" class="count-badge" hidden></span>
+        </div>
+
+        <input id="file-input" type="file" accept=".doc,.docx" multiple hidden>
+        <button id="drop-zone" class="drop-zone" type="button" aria-describedby="upload-limits">
+          <span class="drop-halo" aria-hidden="true"></span>
+          <span class="upload-icon"><svg aria-hidden="true"><use href="/static/icons.svg#upload"></use></svg></span>
+          <strong id="drop-title">拖放 Word 文档到这里</strong>
+          <span id="upload-limits" class="drop-hint">.doc 和 .docx · 单个文件最多 24 MB</span>
+          <span class="choose-label" id="choose-label">选择文件</span>
+        </button>
+
+        <div id="inspection" class="inspection-list" aria-live="polite" hidden></div>
+      </section>
+
+      <section class="card settings-card" aria-labelledby="settings-title">
+        <div class="section-head">
+          <div class="section-label">
+            <span class="section-icon purple"><svg aria-hidden="true"><use href="/static/icons.svg#sliders"></use></svg></span>
+            <h2 id="settings-title">整理选项</h2>
+          </div>
+        </div>
+        <div class="settings-fields">
+          <div class="control-field">
+            <p class="field-label" id="direction-label">标点和空格</p>
+            <div id="directions" class="segmented segmented-two" data-selected="0" role="group" aria-labelledby="direction-label">
+              <span class="segment-thumb" aria-hidden="true"></span>
+              <button type="button" data-value="en-zh" aria-pressed="true">中文格式</button>
+              <button type="button" data-value="zh-en" aria-pressed="false">英文格式</button>
+            </div>
+          </div>
+          <div class="advanced">
+            <button id="advanced-toggle" class="advanced-toggle" type="button" popovertarget="advanced">
+              <span>高级选项</span>
+              <svg aria-hidden="true"><use href="/static/icons.svg#chevron"></use></svg>
+            </button>
+            <div id="advanced" class="advanced-panel" popover="auto" role="group" aria-labelledby="advanced-toggle">
+              <div id="rule-fields"></div>
+            </div>
+          </div>
+        </div>
+        <button id="wash" class="button primary wash-button" type="button" disabled>
+          <svg aria-hidden="true"><use href="/static/icons.svg#sparkles"></use></svg>
+          <span id="wash-label">开始整理</span>
+        </button>
+        <p id="wash-hint" class="wash-hint" hidden></p>
+      </section>
+    </div>
+
+    <section id="results" class="card results-card" aria-labelledby="results-title">
+      <div class="section-head results-head">
+        <div class="section-label">
+          <span class="section-icon green"><svg aria-hidden="true"><use href="/static/icons.svg#diff"></use></svg></span>
+          <h2 id="results-title" tabindex="-1">整理结果</h2>
+        </div>
+        <div id="export-actions" class="export-actions" hidden>
+          <a id="report-link" class="button secondary" download>
+            <svg aria-hidden="true"><use href="/static/icons.svg#report"></use></svg>导出报告
+          </a>
+          <a id="export-link" class="button primary" download>
+            <svg aria-hidden="true"><use href="/static/icons.svg#download"></use></svg><span id="export-label">导出 Word 文档</span>
+          </a>
+        </div>
+      </div>
+      <div id="result-empty" class="empty-result">
+        <div class="empty-result-icon" aria-hidden="true"><svg><use href="/static/icons.svg#compare"></use></svg></div>
+        <div><strong>等待整理</strong><p>整理完成后，可查看各段落的更改和提示。</p></div>
+      </div>
+      <div id="result-content" hidden>
+        <div class="result-toolbar">
+          <span id="result-count"></span>
+          <div id="views" class="segmented segmented-two views" data-selected="0" role="group" aria-label="比较方式">
+            <span class="segment-thumb" aria-hidden="true"></span>
+            <button type="button" data-value="inline" aria-pressed="true">显示更改</button>
+            <button type="button" data-value="side" aria-pressed="false">并排查看</button>
+          </div>
+        </div>
+        <div id="diff-reports" class="diff-reports"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p><svg aria-hidden="true"><use href="/static/icons.svg#lock"></use></svg>文档在本机处理，导出为副本。</p>
+      <button id="clear" class="button quiet clear" type="button" disabled>
+        <svg aria-hidden="true"><use href="/static/icons.svg#trash"></use></svg>清除临时文件
+      </button>
+    </footer>
+  </main>
+</body>
+</html>
